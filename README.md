@@ -1,20 +1,33 @@
-# Devansh Mishra — Portfolio
+# Devansh Mishra · Engineering portfolio
 
-Responsive multi-page personal portfolio built with React, Vite and React Router.
+I work as a Project Engineer at Wipro. This site brings together my experience with application operations, database workflows and monitoring, alongside projects in web development and my ongoing work with cloud infrastructure and CI/CD.
 
-## Profile
-- Role: Project Engineer at Wipro
-- Focus: enterprise application operations, database workflows, monitoring, cloud exposure and DevOps learning
-- Email: codewithdevanshh@gmail.com
-- GitHub: https://github.com/codewithdevanshh
-- LinkedIn: https://www.linkedin.com/in/devanshhmishra/
-- Naukri: https://www.naukri.com/mnjuser/profile?id&altresid
+[GitHub profile](https://github.com/codewithdevanshh) · [LinkedIn](https://www.linkedin.com/in/devanshhmishra/) · [Email](mailto:codewithdevanshh@gmail.com)
+
+## Explore the site
+
+| Route | What you’ll find |
+| --- | --- |
+| `/en/experience` | Professional responsibilities and technical environment |
+| `/en/projects` | Project summaries, technology choices and source availability |
+| `/en/skills` | Tools and areas of practice |
+| `/en/education` and `/en/contact` | Education and ways to connect |
 
 ## Run locally
-`npm install` then `npm run dev`.
 
-## Production build
-`npm run build`.
+Use Node.js 20 and npm, matching the [build workflow](.github/workflows/build.yml).
 
-## Content notes
-Project cards are based on public repositories linked from the GitHub profile. Review descriptions and live-demo destinations before publishing. Education and certifications should only be expanded from verified details.
+```bash
+npm install
+npm run dev
+```
+
+Open the URL printed by Vite. To check the production bundle, run `npm run build` followed by `npm run preview`.
+
+## How it ships
+
+- [App.jsx](src/App.jsx) contains the React Router routes, project catalogue, theme controls and translated copy. [styles.css](src/styles.css) defines the responsive layout.
+- GitHub Actions installs dependencies and builds the site on pushes and pull requests targeting `main`. The workflow checks the build. Hosting is configured separately.
+- [vercel.json](vercel.json) sets browser headers, caches versioned assets and routes deep links to `index.html`. Refresh `/en/projects` directly after deployment to check the fallback.
+
+Before publishing content changes, check mobile navigation, theme switching, language selection and each project link in a signed-out browser.
