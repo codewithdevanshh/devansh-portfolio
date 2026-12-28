@@ -1,8 +1,20 @@
-# Devansh Mishra · Engineering portfolio
+# Devansh Mishra | Engineering Portfolio
+
+[![Portfolio build](https://github.com/codewithdevanshh/devansh-portfolio/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/codewithdevanshh/devansh-portfolio/actions/workflows/build.yml)
 
 I work as a Project Engineer at Wipro. This site brings together my experience with application operations, database workflows and monitoring, alongside projects in web development and my ongoing work with cloud infrastructure and CI/CD.
 
 [GitHub profile](https://github.com/codewithdevanshh) · [LinkedIn](https://www.linkedin.com/in/devanshhmishra/) · [Email](mailto:codewithdevanshh@gmail.com)
+
+## From a commit to the browser
+
+| Stage | What to check |
+| --- | --- |
+| Pull request | [Build history](https://github.com/codewithdevanshh/devansh-portfolio/actions/workflows/build.yml) shows whether Vite can produce a bundle. |
+| Hosting | [Vercel routing](vercel.json) sends direct page requests to the React entry point. |
+| Browser | Open a project link, switch languages and refresh the route. |
+
+The build check and hosting configuration are independent. To inspect a project without running the site, open the [Spring Boot API](https://github.com/codewithdevanshh/spring-boot-blog-api) or [iNotebook](https://github.com/codewithdevanshh/inotebook-mern).
 
 ## Explore the site
 
