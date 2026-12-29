@@ -1,5 +1,7 @@
 # Devansh Mishra | Engineering Portfolio
 
+[View the live portfolio](https://devanshbuilds.vercel.app/en)
+
 [![Portfolio build](https://github.com/codewithdevanshh/devansh-portfolio/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/codewithdevanshh/devansh-portfolio/actions/workflows/build.yml)
 
 I work as a Project Engineer at Wipro. This site brings together my experience with application operations, database workflows and monitoring, alongside projects in web development and my ongoing work with cloud infrastructure and CI/CD.
