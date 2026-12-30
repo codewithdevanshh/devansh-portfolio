@@ -1,0 +1,47 @@
+import {test,expect} from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+const paths=['','/about','/experience','/education','/projects','/skills','/contact','/resume']
+for(const width of [390,768,1440])test('Routes and keyboard at '+width, async({page})=>{
+ test.setTimeout(120000)
+ await page.setViewportSize({width,height:900})
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+ await page.route('https://fonts.googleapis.com/**',r=>r.fulfill({status:200,contentType:'text/css',body:''}))
+ for(const path of paths){
+  await page.goto('/en'+path)
+  await expect(page.locator('h1')).toBeVisible()
+  if(path===''||path==='/experience')await expect(page.locator('main')).toContainText('28 March 2025')
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content','https://devanshbuilds.vercel.app/en'+path)
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://devanshbuilds.vercel.app/en'+path)
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+  for(const href of await page.locator('a[href^="/"]').evaluateAll(as=>as.map(a=>a.getAttribute('href'))))expect(paths.map(p=>'/en'+p)).toContain(href)
+  if(path==='/projects'){
+   for(const url of ['https://resilience-lab-site.vercel.app/','https://lunelleskincare.vercel.app/','https://github.com/codewithdevanshh/resilience-lab'])await expect(page.locator('main a[href="'+url+'"]')).toBeVisible()
+   for(const summary of await page.locator('summary').all())await summary.press('Enter')
+   await expect(page.locator('details[open]')).toHaveCount(2)
+   await page.getByRole('button',{name:'BACKEND'}).click()
+   await expect(page.locator('main')).toContainText('Spring Boot Blog API')
+  }
+  if(width===1440){
+   await page.evaluate(()=>Promise.all(document.getAnimations().filter(a=>a.effect.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{}))))
+   const {violations}=await new AxeBuilder({page}).analyze()
+   const blockers=violations.filter(v=>['critical','serious'].includes(v.impact))
+   for(const v of violations)console.log(path,v.id,v.nodes.map(n=>n.target).slice(0,5))
+   expect.soft(blockers.map(v=>v.id)).toEqual([])
+  }
+ }
+ await expect(page.locator('main a[href^="mailto:"]')).toHaveCount(3)
+ await page.locator('.theme-toggle').press('Enter')
+ await page.reload()
+ await expect(page.locator('html')).toHaveAttribute('data-theme','dark')
+ for(const code of ['FR','DE','ES','EN']){
+  await page.locator('.language-trigger').press('Enter')
+  await page.locator('.language-option').filter({hasText:code}).first().press('Enter')
+  await expect(page.locator('html')).toHaveAttribute('lang',code.toLowerCase())
+ }
+ if(await page.locator('.menu-toggle').isVisible())await page.locator('.menu-toggle').press('Enter')
+ await page.locator('nav a[href="/en/projects"]').press('Enter')
+ await expect(page.locator('summary')).toHaveCount(2)
+ expect(errors).toEqual([])
+})
