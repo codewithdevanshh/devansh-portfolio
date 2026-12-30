@@ -96,7 +96,7 @@ function Home({theme,setTheme}){return <Shell theme={theme} setTheme={setTheme}>
         <h1 className="hero-title">Cloud &amp; DevOps Engineering.<br/><em>Building reliable systems.</em></h1>
 <p className="hero-desc">At Wipro, I run and monitor CI/CD releases, validate Spring Boot services and investigate application issues on Linux using Splunk and AppDynamics.</p>
 <p className="role-line">Project Engineer @ Wipro | Cloud, DevOps &amp; Reliability Engineering</p>
-        <div className="hero-actions"><NavLink to="/en/experience" className="button button-light">Explore experience <ArrowUpRight size={16}/></NavLink><NavLink to="/en/projects" className="button button-quiet">View projects <ArrowUpRight size={16}/></NavLink><NavLink className="button button-quiet" to="/en/resume">Resume <ArrowUpRight size={16}/></NavLink></div>
+        <div className="hero-actions"><NavLink to="/en/experience" className="button button-light">Explore experience <ArrowUpRight size={16}/></NavLink><NavLink to="/en/projects" className="button button-quiet">View projects <ArrowUpRight size={16}/></NavLink></div>
         <div className="hero-trust"><span><CheckCircle2 size={14}/> Enterprise technology experience</span><span><CheckCircle2 size={14}/> Practical project development</span></div>
       </div>
       <div className="hero-code home-code-card">
