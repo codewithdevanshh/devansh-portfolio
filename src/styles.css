@@ -2302,7 +2302,7 @@ pre,code{max-width:100%}
   --surface: #ffffff;
   --surface-2: #eef2f8;
   --text: #1d293b;
-  --muted: #66748a;
+  --muted: #526178;
   --line: #dce4ef;
   --accent: #315fc5;
   --accent-2: #7896df;
@@ -3223,3 +3223,9 @@ body {
   transform: translateX(-50%) !important;
   pointer-events: none !important;
 }
+.study {margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}
+.study summary {cursor:pointer;font-weight:700}
+.study h4 {margin:1.4rem 0 .4rem}
+.study p {line-height:1.65}
+.project-grid.project-grid-preview {grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr))!important;align-items:start}
+:focus-visible {outline:3px solid currentColor;outline-offset:3px}

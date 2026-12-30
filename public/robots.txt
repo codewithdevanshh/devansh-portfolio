@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://devansh-portfolio-wine.vercel.app/sitemap.xml
+Sitemap: https://devanshbuilds.vercel.app/sitemap.xml
