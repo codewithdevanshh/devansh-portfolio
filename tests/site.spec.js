@@ -11,6 +11,11 @@ for(const width of [390,768,1440])test('Routes and keyboard at '+width, async({p
  for(const path of paths){
   await page.goto('/en'+path)
   await expect(page.locator('h1')).toBeVisible()
+  if(path===''){
+   await expect(page.locator('.hero-actions a')).toHaveCount(2)
+   await expect(page.locator('.hero-actions a[href="/en/resume"]')).toHaveCount(0)
+   await expect(page.locator('nav a[href="/en/resume"]')).toHaveCount(1)
+  }
   if(path===''||path==='/experience')await expect(page.locator('main')).toContainText('28 March 2025')
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content','https://devanshbuilds.vercel.app/en'+path)
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://devanshbuilds.vercel.app/en'+path)
