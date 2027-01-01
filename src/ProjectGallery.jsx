@@ -24,6 +24,7 @@ const galleries = {
 export default function ProjectGallery({title}) {
   const slides = galleries[title]
   const dialog = useRef(null)
+  const [open, setOpen] = useState(false)
   const [index, setIndex] = useState(0)
   const [zoom, setZoom] = useState(false)
   const [file, caption] = slides[index]
@@ -42,13 +43,13 @@ export default function ProjectGallery({title}) {
   return <div className="project-shots" lang="en">
     <button type="button" className="shot-cover" aria-haspopup="dialog"
       aria-label={'View '+slides.length+' screenshots of '+title}
-      onClick={()=>{setIndex(0); setZoom(false); dialog.current.showModal()}}>
+      onClick={()=>{setIndex(0); setZoom(false); setOpen(true); dialog.current.showModal()}}>
       <img width="1440" height="900" loading="lazy" decoding="async" alt={slides[0][1]}
         src={cover+'-sm.webp'} srcSet={cover+'-sm.webp 720w, '+cover+'.webp 1440w'}
         sizes="(max-width: 870px) 94vw, (max-width: 1250px) 46vw, 560px"/>
       <span><Images size={16}/> View {slides.length} screenshots</span>
     </button>
-    <dialog ref={dialog} aria-label={title+' screenshots'} onKeyDown={keys}
+    <dialog onClose={()=>setOpen(false)} ref={dialog} aria-label={title+' screenshots'} onKeyDown={keys}
       onClick={event=>{if(event.target===dialog.current) dialog.current.close()}}>
       <div className="shot-panel">
         <header><strong>{title}</strong>
@@ -58,7 +59,7 @@ export default function ProjectGallery({title}) {
           <button type="button" aria-label="Close gallery" onClick={()=>dialog.current.close()}><X/></button>
         </header>
         <div className={'shot-stage'+(zoom?' enlarged':'')} key={file+zoom} tabIndex={zoom?0:undefined}>
-          <img loading="lazy" width="1440" height="900" alt={caption} src={'/gallery/'+file+'.webp'}/>
+          {open && <img width="1440" height="900" alt={caption} src={'/gallery/'+file+'.webp'}/>}
         </div>
         <div className="shot-controls">
           <button type="button" aria-label="Previous screenshot" onClick={()=>move(-1)}><ChevronLeft/></button>

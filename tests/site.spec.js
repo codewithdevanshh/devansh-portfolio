@@ -90,6 +90,7 @@ for(const width of [390,768,1440])test('Project galleries at '+width,async({page
   await expect(dialog.getByRole('button',{name:'Zoom in'})).toBeFocused()
   for(let j=0;j<count;j++){
    await expect(dialog.locator('[aria-live]')).toContainText((j+1)+' / '+count)
+   await expect(dialog.locator('img')).toHaveJSProperty('naturalWidth',1440)
    expect(await dialog.locator('img').evaluate(async img=>{await img.decode();return img.naturalWidth})).toBe(1440)
    await page.keyboard.press('ArrowRight')
   }
