@@ -128,7 +128,12 @@
     "Investigate Linux logs and transfer files using PuTTY and WinSCP.": "Examiner les journaux Linux et transférer des fichiers avec PuTTY et WinSCP.",
     "I test how services recover from dependency failures and turn the results into release decisions.": "Je teste la reprise des services après une panne de dépendance pour évaluer les versions.",
     "I work on storefront delivery and test how inventory behaves when shoppers compete for the same stock.": "Je teste les déploiements de la boutique et les réservations simultanées de stock.",
-    "Engineering case studies": "Études de cas"
+    "Engineering case studies": "Études de cas",
+    "Addresses unreliable releases and service outages through controlled failure experiments, recovery measurements and automated release validation.": "Répond aux déploiements peu fiables et aux interruptions de service par des expériences de panne contrôlées, des mesures de récupération et une validation automatisée des versions.",
+    "Addresses stock conflicts and fragmented retail operations with a storefront, SKU-based inventory, restricted administration and automated delivery checks.": "Répond aux conflits de stock et aux opérations commerciales fragmentées grâce à une boutique, un inventaire par SKU, une administration restreinte et des contrôles automatisés de livraison.",
+    "Addresses fragmented incident reporting and accountability with role-based case assignment, lifecycle tracking, private evidence architecture and audit history.": "Répond à la dispersion des signalements et au manque de traçabilité grâce aux affectations par rôle, au suivi des incidents, aux preuves privées et à l’historique d’audit.",
+    "Live demo": "Démo en ligne",
+    "SECURE WORKFLOWS": "FLUX SÉCURISÉS"
   },
   "DE": {
     "Home": "Startseite",
@@ -258,7 +263,12 @@
     "Investigate Linux logs and transfer files using PuTTY and WinSCP.": "Linux-Protokolle prüfen und Dateien mit PuTTY und WinSCP übertragen.",
     "I test how services recover from dependency failures and turn the results into release decisions.": "Ich teste die Wiederherstellung nach Ausfällen von Abhängigkeiten und bewerte damit Releases.",
     "I work on storefront delivery and test how inventory behaves when shoppers compete for the same stock.": "Ich arbeite an Shop-Releases und teste gleichzeitige Reservierungen desselben Bestands.",
-    "Engineering case studies": "Fallstudien"
+    "Engineering case studies": "Fallstudien",
+    "Addresses unreliable releases and service outages through controlled failure experiments, recovery measurements and automated release validation.": "Adressiert unzuverlässige Releases und Dienstausfälle durch kontrollierte Fehlerexperimente, Wiederherstellungsmessungen und automatisierte Release-Validierung.",
+    "Addresses stock conflicts and fragmented retail operations with a storefront, SKU-based inventory, restricted administration and automated delivery checks.": "Adressiert Bestandskonflikte und fragmentierte Handelsprozesse mit einem Shop, SKU-basiertem Bestand, geschützter Verwaltung und automatisierten Bereitstellungsprüfungen.",
+    "Addresses fragmented incident reporting and accountability with role-based case assignment, lifecycle tracking, private evidence architecture and audit history.": "Adressiert fragmentierte Vorfallmeldungen und mangelnde Nachvollziehbarkeit durch rollenbasierte Fallzuweisung, Statusverfolgung, private Beweisablage und Audit-Verlauf.",
+    "Live demo": "Live-Demo",
+    "SECURE WORKFLOWS": "SICHERE WORKFLOWS"
   },
   "ES": {
     "Home": "Inicio",
@@ -388,6 +398,11 @@
     "Investigate Linux logs and transfer files using PuTTY and WinSCP.": "Investigar registros de Linux y transferir archivos con PuTTY y WinSCP.",
     "I test how services recover from dependency failures and turn the results into release decisions.": "Pruebo la recuperación tras fallos de dependencias para evaluar versiones.",
     "I work on storefront delivery and test how inventory behaves when shoppers compete for the same stock.": "Trabajo en los despliegues de la tienda y pruebo reservas simultáneas de existencias.",
-    "Engineering case studies": "Casos de estudio"
+    "Engineering case studies": "Casos de estudio",
+    "Addresses unreliable releases and service outages through controlled failure experiments, recovery measurements and automated release validation.": "Aborda los despliegues poco fiables y las interrupciones de servicio con experimentos de fallos controlados, mediciones de recuperación y validación automatizada de versiones.",
+    "Addresses stock conflicts and fragmented retail operations with a storefront, SKU-based inventory, restricted administration and automated delivery checks.": "Aborda los conflictos de inventario y las operaciones comerciales fragmentadas mediante una tienda, inventario por SKU, administración restringida y comprobaciones automatizadas de entrega.",
+    "Addresses fragmented incident reporting and accountability with role-based case assignment, lifecycle tracking, private evidence architecture and audit history.": "Aborda los informes de incidentes fragmentados y la falta de trazabilidad mediante asignación por roles, seguimiento de casos, evidencias privadas e historial de auditoría.",
+    "Live demo": "Demo en vivo",
+    "SECURE WORKFLOWS": "FLUJOS SEGUROS"
   }
 }

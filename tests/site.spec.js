@@ -22,9 +22,10 @@ for(const width of [390,768,1440])test('Routes and keyboard at '+width, async({p
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
   for(const href of await page.locator('a[href^="/"]').evaluateAll(as=>as.map(a=>a.getAttribute('href'))))expect(paths.map(p=>'/en'+p)).toContain(href)
   if(path==='/projects'){
-   for(const url of ['https://resilience-lab-site.vercel.app/','https://lunelleskincare.vercel.app/','https://github.com/codewithdevanshh/resilience-lab'])await expect(page.locator('main a[href="'+url+'"]')).toBeVisible()
+   for(const url of ['https://resilience-lab-site.vercel.app/','https://lunelleskincare.vercel.app/','https://crimealert-platform.vercel.app/'])await expect(page.locator('main a[href="'+url+'"]')).toBeVisible()
    for(const summary of await page.locator('summary').all())await summary.press('Enter')
-   await expect(page.locator('details[open]')).toHaveCount(2)
+   await expect(page.locator('details[open]')).toHaveCount(3)
+   for(const name of ['resilience-lab','lunelle-skincare','crimealert-platform'])await expect(page.locator('main a[href="https://github.com/codewithdevanshh/'+name+'"]')).toHaveCount(0)
    await page.getByRole('button',{name:'BACKEND'}).click()
    await expect(page.locator('main')).toContainText('Spring Boot Blog API')
   }
@@ -47,6 +48,6 @@ for(const width of [390,768,1440])test('Routes and keyboard at '+width, async({p
  }
  if(await page.locator('.menu-toggle').isVisible())await page.locator('.menu-toggle').press('Enter')
  await page.locator('nav a[href="/en/projects"]').press('Enter')
- await expect(page.locator('summary')).toHaveCount(2)
+ await expect(page.locator('summary')).toHaveCount(3)
  expect(errors).toEqual([])
 })

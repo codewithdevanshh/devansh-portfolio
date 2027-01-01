@@ -8,6 +8,14 @@ Project Engineer @ Wipro | Cloud, DevOps & Reliability Engineering
 
 [GitHub profile](https://github.com/codewithdevanshh) · [LinkedIn](https://www.linkedin.com/in/devanshhmishra/) · [Email](mailto:codewithdevanshh@gmail.com)
 
+## Flagship projects — real-world problem solving
+
+- [ResilienceLab](https://resilience-lab-site.vercel.app/): controlled failure experiments, recovery measurement and automated release validation for unreliable services.
+- [Lunelle](https://lunelleskincare.vercel.app/): storefront, inventory consistency and secure retail administration; commercial payment and shipping acceptance are separate.
+- [CrimeAlert](https://crimealert-platform.vercel.app/): fictional incident reporting, role-based assignment, case tracking and auditable workflows; [engineering showcase](https://crimealert-platform.vercel.app/engineering).
+
+These independent project sources are private. Public demos and engineering case studies are available; isolated test results are not production uptime or hosted acceptance guarantees.
+
 ## From a commit to the browser
 
 | Stage | What to check |
