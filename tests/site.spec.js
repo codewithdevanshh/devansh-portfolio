@@ -69,3 +69,47 @@ test('Each route ships matching metadata before JavaScript executes',()=>{
  }
  expect(readFileSync('dist/portfolio.jpg').length).toBeGreaterThan(0)
 })
+
+for(const width of [390,768,1440])test('Project galleries at '+width,async({page})=>{
+ test.setTimeout(120000)
+ await page.setViewportSize({width,height:850})
+ await page.route('https://fonts.googleapis.com/**',r=>r.fulfill({status:200,contentType:'text/css',body:''}))
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+ await page.goto('/en/projects')
+ const covers=page.locator('.shot-cover')
+ await expect(covers).toHaveCount(3)
+ const dialog=page.getByRole('dialog')
+ for(const [i,count] of [4,3,3].entries()){
+  const cover=covers.nth(i)
+  await cover.scrollIntoViewIfNeeded()
+  await cover.locator('img').evaluate(img=>img.decode())
+  await cover.press('Enter')
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole('button',{name:'Zoom in'})).toBeFocused()
+  for(let j=0;j<count;j++){
+   await expect(dialog.locator('[aria-live]')).toContainText((j+1)+' / '+count)
+   await expect(dialog.locator('img')).toHaveJSProperty('naturalWidth',1440)
+   expect(await dialog.locator('img').evaluate(async img=>{await img.decode();return img.naturalWidth})).toBe(1440)
+   await page.keyboard.press('ArrowRight')
+  }
+  await page.keyboard.press('ArrowLeft')
+  await expect(dialog.locator('[aria-live]')).toContainText(count+' / '+count)
+  await dialog.getByRole('button',{name:'Next screenshot'}).click()
+  await dialog.getByRole('button',{name:'Zoom in'}).click()
+  expect(await dialog.locator('.shot-stage').evaluate(el=>el.scrollWidth>el.clientWidth)).toBeTruthy()
+  await dialog.getByRole('button',{name:'Fit image'}).click()
+  if(width===1440&&i===0){
+   const result=await new AxeBuilder({page}).analyze()
+   expect(result.violations.filter(v=>['critical','serious'].includes(v.impact)).map(v=>v.id)).toEqual([])
+  }
+  await page.keyboard.press('Escape')
+  await expect(cover).toBeFocused()
+  await page.locator('.theme-toggle').click()
+  await cover.click()
+  await dialog.getByRole('button',{name:'Close gallery'}).click()
+  await expect(dialog).toHaveCount(0)
+ }
+ expect(errors).toEqual([])
+})
