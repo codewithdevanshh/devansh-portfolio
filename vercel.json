@@ -34,6 +34,34 @@
   ],
   "rewrites": [
     {
+      "source": "/en/about",
+      "destination": "/meta/about.html"
+    },
+    {
+      "source": "/en/experience",
+      "destination": "/meta/experience.html"
+    },
+    {
+      "source": "/en/skills",
+      "destination": "/meta/skills.html"
+    },
+    {
+      "source": "/en/education",
+      "destination": "/meta/education.html"
+    },
+    {
+      "source": "/en/projects",
+      "destination": "/meta/projects.html"
+    },
+    {
+      "source": "/en/contact",
+      "destination": "/meta/contact.html"
+    },
+    {
+      "source": "/en/resume",
+      "destination": "/meta/resume.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

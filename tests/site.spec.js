@@ -51,3 +51,21 @@ for(const width of [390,768,1440])test('Routes and keyboard at '+width, async({p
  await expect(page.locator('summary')).toHaveCount(3)
  expect(errors).toEqual([])
 })
+
+import {readFileSync} from 'node:fs'
+import {routeSeo} from '../src/routes.mjs'
+test('Each route ships matching metadata before JavaScript executes',()=>{
+ const config=JSON.parse(readFileSync('vercel.json','utf8'))
+ const sitemap=readFileSync('dist/sitemap.xml','utf8')
+ for(const [path,meta] of Object.entries(routeSeo)){
+  const dest=path==='/en'?'/index.html':config.rewrites.find(r=>r.source===path).destination
+  const html=readFileSync('dist'+dest,'utf8')
+  const url='https://devanshbuilds.vercel.app'+path
+  expect(html).toContain('<title>'+meta.title.replaceAll('&','&amp;')+'</title>')
+  expect(html).toContain('rel="canonical" href="'+url+'"')
+  expect(html).toContain('property="og:url" content="'+url+'"')
+  expect(html).toContain('property="og:image" content="https://devanshbuilds.vercel.app/portfolio.jpg"')
+  expect(sitemap).toContain('<loc>'+url+'</loc>')
+ }
+ expect(readFileSync('dist/portfolio.jpg').length).toBeGreaterThan(0)
+})
